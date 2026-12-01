@@ -32,7 +32,7 @@ public class PlacilaStoritev {
             PlaciloEntiteta p = prejsnje.get();
             boolean istaZahteva = p.getNarociloId().equals(narociloId) && p.getZnesek().equals(znesek) && p.getValuta().equals(valuta);
             if (!istaZahteva) {
-                throw new NeveljavnaZahtevaException("Idempotency-Key je že uporabljen za drugo naročilo.");
+                throw new NeveljavnaZahtevaException("Idempotency-Key je že uporabljen za drugo zahtevo.");
             }
             return Placilo.vDomeno(p);
         }
