@@ -35,7 +35,7 @@ public class HttpNapakaMapper implements ExceptionMapper<WebApplicationException
         .build();
     }
 
-    private static String tip(int status) {
+    static String tip(int status) {
         return switch (status) {
             case 400 -> OSNOVA + "zahteva";
             case 404 -> OSNOVA + "ni-najden";
@@ -43,7 +43,7 @@ public class HttpNapakaMapper implements ExceptionMapper<WebApplicationException
         };
     }
 
-    private static String naslov(int status, Response.StatusType statusInfo) {
+    static String naslov(int status, Response.StatusType statusInfo) {
         return switch (status) {
             case 400 -> "Napačna zahteva";
             case 404 -> "Vir ne obstaja";
