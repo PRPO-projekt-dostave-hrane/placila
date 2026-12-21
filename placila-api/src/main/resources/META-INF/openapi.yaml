@@ -136,7 +136,7 @@ components:
       properties: 
         narociloId:
           type: string
-          maxItems: 64
+          maxLength: 64
           example: n-981
         znesek:
           $ref: "#/components/schemas/Cena"
