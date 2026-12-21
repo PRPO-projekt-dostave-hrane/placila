@@ -1,19 +1,42 @@
 package si.unilj.fri.prpo.placila.persistence;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "placilo")
 public class PlaciloEntiteta {
+
+    @Id
+    @Column(length = 64)
     private String id;
+
+    @Column(name = "narocilo_id", nullable = false, length = 64)
     private String narociloId;
-    private String znesek;
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal znesek;
+
+    @Column(nullable = false, length = 3)
     private String valuta;
+
+    @Column(nullable = false, length = 20)
     private String status;
+
+    @Column(name = "transakcija_id", nullable = false, length = 64)
     private String transakcijaId;
+
+    @Column(name = "idempotency_key", unique = true)
     private UUID idempotencyKey;
 
-    public PlaciloEntiteta() {}
+    protected PlaciloEntiteta() {}
 
-    public PlaciloEntiteta(String id, String narociloId, String znesek, String valuta,
+    public PlaciloEntiteta(String id, String narociloId, BigDecimal znesek, String valuta,
     String status, String transakcijaId, UUID idempotencyKey) {
         this.id = id;
         this.narociloId = narociloId;
@@ -40,11 +63,11 @@ public class PlaciloEntiteta {
         this.narociloId = narociloId;
     }
 
-    public String getZnesek() {
+    public BigDecimal getZnesek() {
         return znesek;
     }
 
-    public void setZnesek(String znesek) {
+    public void setZnesek(BigDecimal znesek) {
         this.znesek = znesek;
     }
 
@@ -78,5 +101,18 @@ public class PlaciloEntiteta {
 
     public void setIdempotencyKey(UUID idempotencyKey) {
         this.idempotencyKey = idempotencyKey;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        return o instanceof PlaciloEntiteta p && id != null && id.equals(p.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return PlaciloEntiteta.class.hashCode();
     }
 }
