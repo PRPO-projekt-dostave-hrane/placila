@@ -104,6 +104,9 @@ public class PlaciloEntiteta {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
         return o instanceof PlaciloEntiteta p && id != null && id.equals(p.id);
     }
 
