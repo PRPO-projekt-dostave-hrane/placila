@@ -13,9 +13,10 @@ import jakarta.persistence.Table;
 public class PlaciloEntiteta {
 
     @Id
+    @Column(length = 64)
     private String id;
 
-    @Column(name = "narocilo_id", nullable = false)
+    @Column(name = "narocilo_id", nullable = false, length = 64)
     private String narociloId;
 
     @Column(nullable = false, precision = 10, scale = 2)
@@ -27,7 +28,7 @@ public class PlaciloEntiteta {
     @Column(nullable = false, length = 20)
     private String status;
 
-    @Column(name = "transakcija_id", nullable = false)
+    @Column(name = "transakcija_id", nullable = false, length = 64)
     private String transakcijaId;
 
     @Column(name = "idempotency_key", unique = true)
