@@ -31,8 +31,20 @@ Ukaz generira kodo iz pogodbe, jo prevede in zažene teste (RestAssured), ki pre
 
 ### Zagon
 
+Za razvoj:
+
 ```shell
 ./mvnw quarkus:dev
 ```
 
-Storitev teče na `http://localhost:8080`. Swagger UI pa na `http://localhost:8080/q/swagger-ui`.
+Za zapakirano aplikacijo z bazo iz `docker-compose.yml`:
+
+```shell
+docker compose up -d
+./mvnw package -DskipTests
+DB_PASSWORD=placila java -jar placila-api/target/quarkus-app/quarkus-run.jar
+```
+
+Na Windowsu (PowerShell) geslo nastaviš z `$env:DB_PASSWORD="placila"` pred ukazom `java -jar`.
+
+Storitev teče na `http://localhost:8080`, Swagger UI pa na `http://localhost:8080/q/swagger-ui`.
