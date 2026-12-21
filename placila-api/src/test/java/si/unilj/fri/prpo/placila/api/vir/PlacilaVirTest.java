@@ -182,4 +182,14 @@ class PlacilaVirTest {
                 .contentType("application/problem+json")
                 .body("errors[0].pointer", equalTo("#/znesek/znesek"));
     }
+
+    @Test
+    void predolgNarociloIdVrne422() {
+        given().contentType(ContentType.JSON).header("Idempotency-Key", novKljuc())
+                .body(telo("n-" + "x".repeat(70), "10.00"))
+                .when().post(PLACILA)
+                .then().statusCode(422)
+                .contentType("application/problem+json")
+                .body("errors[0].pointer", equalTo("#/narociloId"));
+    }
 }
