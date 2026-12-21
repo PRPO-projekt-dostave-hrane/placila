@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: placila-postgres
+    environment:
+      POSTGRES_DB: placila
+      POSTGRES_USER: placila
+      POSTGRES_PASSWORD: placila
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - placila-podatki:/var/lib/postgresql
+
+volumes:
+  placila-podatki:
