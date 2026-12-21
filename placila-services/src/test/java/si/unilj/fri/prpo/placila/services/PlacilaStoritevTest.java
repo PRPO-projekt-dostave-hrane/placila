@@ -8,6 +8,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,7 +40,7 @@ class PlacilaStoritevTest {
     }
 
     private PlaciloEntiteta obstojece() {
-        return new PlaciloEntiteta("p-1", "n-1", "10.00", "EUR", "USPESNO", "tx-1", kljuc);
+        return new PlaciloEntiteta("p-1", "n-1", new BigDecimal("10.00"), "EUR", "USPESNO", "tx-1", kljuc);
     }
 
     @Test
