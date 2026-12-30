@@ -48,3 +48,22 @@ DB_PASSWORD=placila java -jar placila-api/target/quarkus-app/quarkus-run.jar
 Na Windowsu (PowerShell) geslo nastaviš z `$env:DB_PASSWORD="placila"` pred ukazom `java -jar`.
 
 Storitev teče na `http://localhost:8080`, Swagger UI pa na `http://localhost:8080/q/swagger-ui`.
+
+Swagger UI je na voljo tudi v zapakirani aplikaciji, na `/q/swagger-ui`.
+
+### Vsebnik
+
+Slika se zgradi z večstopenjskim `Dockerfile` (gradnja z Mavenom, izvajanje z JRE) in je objavljena kot `matick1/placila`.
+
+```shell
+docker compose up -d
+docker build -t matick1/placila:1.0.1 .
+docker run --rm -p 8082:8080 \
+  -e DB_URL=jdbc:postgresql://host.docker.internal:5432/placila \
+  -e DB_PASSWORD=placila \
+  matick1/placila:1.0.1
+```
+
+Storitev je nato na `http://localhost:8082`. Na Windowsu (PowerShell) namesto `\` na koncu vrstice uporabi `` ` ``.
+
+Celotno aplikacijo (katalog, plačila, naročila in njihove baze) zaženeš z enim ukazom v repozitoriju [namestitev](https://github.com/PRPO-projekt-dostave-hrane/namestitev).
