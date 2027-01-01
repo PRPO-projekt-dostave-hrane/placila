@@ -57,13 +57,23 @@ Slika se zgradi z večstopenjskim `Dockerfile` (gradnja z Mavenom, izvajanje z J
 
 ```shell
 docker compose up -d
-docker build -t matick1/placila:1.0.1 .
+docker build -t matick1/placila:1.0.2 .
 docker run --rm -p 8082:8080 \
   -e DB_URL=jdbc:postgresql://host.docker.internal:5432/placila \
   -e DB_PASSWORD=placila \
-  matick1/placila:1.0.1
+  matick1/placila:1.0.2
 ```
 
 Storitev je nato na `http://localhost:8082`. Na Windowsu (PowerShell) namesto `\` na koncu vrstice uporabi `` ` ``.
+
+Stanje storitve vrnejo končne točke za preverjanje zdravja, ki jih uporablja Kubernetes:
+
+| Končna točka | Vprašanje | Preverja |
+|---|---|---|
+| `/q/health/live` | Ali proces teče? | samo proces |
+| `/q/health/ready` | Ali lahko sprejema zahteve? | tudi povezavo z bazo |
+| `/q/health/started` | Ali se je že zagnala? | zagon |
+
+Odgovor `200` pomeni `UP`, `503` pa `DOWN`.
 
 Celotno aplikacijo (katalog, plačila, naročila in njihove baze) zaženeš z enim ukazom v repozitoriju [namestitev](https://github.com/PRPO-projekt-dostave-hrane/namestitev).
